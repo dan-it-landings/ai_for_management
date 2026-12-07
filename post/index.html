@@ -302,7 +302,7 @@
         <p class="section-desc" style="font-size:18px">Тест пройдено, відповіді надіслано.</p>
         <div id="doneResult" hidden>
           <div class="facts" style="margin:24px 0">
-            <div class="fact"><b id="rTotal"></b><span>підсумкова оцінка</span></div>
+            <div class="fact"><b id="rTotal"></b><span id="rTotalNote">підсумкова оцінка зі 100</span></div>
             <div class="fact"><b id="rP1"></b><span>частина 1 · практичні ситуації</span></div>
             <div class="fact"><b id="rP2"></b><span>частина 2 · матеріали курсу</span></div>
           </div>
@@ -538,7 +538,8 @@ $('testView').addEventListener('submit', async e => {
     }
     $('doneName').textContent = payload.firstName;
     if (res && typeof res.score === 'number') {
-      $('rTotal').textContent = res.score + ' з ' + res.max;
+      $('rTotal').textContent = Math.round(res.score / res.max * 100) + ' з 100';
+      $('rTotalNote').textContent = 'підсумкова оцінка · ' + res.score + ' з ' + res.max + ' правильних відповідей';
       $('rP1').textContent = res.p1 + ' з ' + res.p1max;
       $('rP2').textContent = res.p2 + ' з ' + res.p2max;
       const Q = {}; STEPS.forEach(st => st.items.forEach(q => { Q[q.id] = q; }));
